@@ -3,8 +3,6 @@
 > An AI-powered finance app for kirana (small retail) shops.
 
 🔗 **Live Demo:** [https://hisab-2rmh.onrender.com](https://hisab-2rmh.onrender.com)
-📂 **Repository:** [github.com/guvvadimanohar-ux/hisab](https://github.com/guvvadimanohar-ux/hisab)
-
 ---
 
 ## 📑 Table of Contents
