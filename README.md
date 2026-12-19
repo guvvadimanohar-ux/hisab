@@ -1,96 +1,73 @@
-# 📒 Hisab AI
+# Hisab AI
 
-> An AI-powered finance app for kirana (small retail) shops.
+Hisab AI is a digital cashbook and credit ledger for kirana shops and other small retailers. Record sales and expenses, see who owes the shop money (udhaar), and compare the cash you expected with the cash you counted at closing.
 
-🔗 **Live Demo:** [https://hisab-2rmh.onrender.com](https://hisab-2rmh.onrender.com)
----
+[Open the web app](https://hisab-2rmh.onrender.com/) · [Service health](https://hisab-2rmh.onrender.com/api/health)
 
-## 📑 Table of Contents
-- [About the Project](#-about-the-project)
-- [Why "Hisab"?](#-why-hisab)
-- [The Problem It Addresses](#-the-problem-it-addresses)
-- [Live Demo](#-live-demo)
-- [Project Info](#-project-info)
-- [Getting Started](#-getting-started)
-- [Contributing](#-contributing)
-- [Feedback and Issues](#-feedback-and-issues)
-- [Author](#-author)
+## What’s in the repository
 
----
+| Area | What the code supports |
+| --- | --- |
+| Shop ledger | Enter sales and expenses, categorize transactions, import a CSV statement and review cash flow and spending. |
+| Customers and credit | Maintain customer records, issue credit, record repayments, and review balances and due items. |
+| Daily workflow | See action items and save a cash closing. A counted-cash difference requires an explanation. |
+| Business tools | Track stock and purchases, prepare bills and share selected views through revocable access links. Server-side receipt OCR requires macOS; review extracted text before saving. |
+| Assistant | Ask about your records or explicitly request a supported ledger entry. The assistant does not initiate payments or deletions. Browser/local and hosted features depend on the edition and configured providers. |
+| Integrations | The backend includes mock adapters plus Razorpay/Cashfree payments and Setu/Finvu Account Aggregator adapters. Live operations require separate provider accounts, credentials and setup; their presence in code does not mean they are enabled in the demo. |
 
-## 📌 About the Project
-Hisab AI is an AI-powered finance application built for kirana shops. It was developed as a personal project in September-October 2026 and is deployed online so anyone can try it.
+## Run the web app locally
 
-## 🔤 Why "Hisab"?
-"Hisab" (हिसाब) is a Hindi/Urdu word that means accounts, calculation or keeping count. Shopkeepers in India commonly use it for the daily record of what was sold, bought and owed, which is exactly the area this project focuses on.
+Install Node.js 22.13 or newer (the server uses the built-in `node:sqlite` module) and Git. The web app and REST API share one Node server; there is no frontend build step.
 
-## 🛒 The Problem It Addresses
-Kirana shops are the small neighbourhood stores that serve most of India's daily needs. Many of them keep their accounts in notebooks or in memory, which can make it hard to:
-
-- keep track of daily sales and expenses
-- remember who owes how much
-- understand how the shop is actually performing
-- save time on routine bookkeeping
-
-Hisab AI aims to make this kind of finance tracking easier for small shop owners.
-
-## 🌐 Live Demo
-The app is deployed and available here: **[hisab-2rmh.onrender.com](https://hisab-2rmh.onrender.com)**
-
-Open the link in any modern browser to try it out. No installation is needed.
-
-## ℹ️ Project Info
-| Item | Details |
-|------|---------|
-| **Name** | Hisab AI |
-| **Type** | AI-powered finance app |
-| **Target users** | Kirana (small retail) shops |
-| **Built** | September-October 2026 |
-| **Live link** | [hisab-2rmh.onrender.com](https://hisab-2rmh.onrender.com) |
-| **Source code** | [GitHub](https://github.com/guvvadimanohar-ux/hisab) |
-| **Developer** | Guvvadi Manohar |
-
-## 🚀 Getting Started
-
-### 1. Try it online
-Visit the [live demo](https://hisab-2rmh.onrender.com), the quickest way to see the app.
-
-### 2. Get the code
-```bash
+```sh
 git clone https://github.com/guvvadimanohar-ux/hisab.git
 cd hisab
+npm ci
+cp -n .env.example .env
 ```
 
-### 3. Explore
-Browse the repository files to see how the project is organised.
+For local development, change `AUTH_SECRET` in `.env` to a unique value and set `AA_MOCK_MODE=true` if you want to exercise bank integration without credentials. Leave `PAYMENT_GATEWAY=mock` for simulated payments and `COOKIE_SECURE=false` for local HTTP. Do not put real bank or payment credentials in a shared demo.
 
-## 🤝 Contributing
-Suggestions and improvements are welcome. A typical workflow looks like this:
-
-```mermaid
-flowchart LR
-    A[Fork the repo] --> B[Clone your fork]
-    B --> C[Create a feature branch]
-    C --> D[Make and commit changes]
-    D --> E[Push to your fork]
-    E --> F[Open a Pull Request]
+```sh
+npm start
 ```
 
-1. Fork the repository
-2. Create a new branch: `git checkout -b feature/your-feature`
-3. Commit your changes: `git commit -m "Add your feature"`
-4. Push the branch: `git push origin feature/your-feature`
-5. Open a pull request describing what you changed and why
+Open [localhost:8099](http://localhost:8099/) and create a test shop account. The dashboard is at [/app.html](http://localhost:8099/app.html). Try recording a sale and an expense, adding a test customer, recording credit and a partial repayment, and checking the balance and cash closing. Run `npm run dev` instead to restart automatically on server changes.
 
-## 💬 Feedback and Issues
-Found a bug or have an idea? Please open an issue on the [GitHub repository](https://github.com/guvvadimanohar-ux/hisab/issues) with a clear description and, if possible, steps to reproduce it.
+| Setting | Purpose |
+| --- | --- |
+| `PORT`, `HISAB_DB_PATH` | Server port (8099 by default) and SQLite database path. The default database is `hisab_financial.db` in the repository root. |
+| `AUTH_SECRET`, `COOKIE_SECURE` | Private signing secret and HTTPS-only cookie setting. Set a strong unique secret and enable secure cookies for HTTPS deployment. |
+| `AA_MOCK_MODE`, `AA_PROVIDER` | Select the mock adapter explicitly or configure Setu/Finvu with credentials and callbacks. |
+| `PAYMENT_GATEWAY` | Select `mock`, `razorpay` or `cashfree`. Review the relevant keys and webhook settings in the template. |
+| `AI_PROVIDER`, `OLLAMA_BASE_URL`, `OLLAMA_MODEL` | Use the local provider with a separately running Ollama instance and the exact installed model name. The checked-in template sets `qwen2.5:7b`. |
+| `AI_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL` | Enable the hosted assistant. Keep credentials server-side; review provider handling before using real shop records. |
+| `AI_READ_ONLY_MODE`, `VOICE_PROVIDER` | Use `AI_READ_ONLY_MODE=true` to disable assistant recording. The server voice adapter defaults to mock; selecting `cloud` requires separate configuration. |
 
-## 👤 Author
-**Guvvadi Manohar**
-B.Tech Computer Science and Engineering graduate (2026), based in Telangana, India.
+Use [the environment template](.env.example) for additional settings. Set a persistent database path and back it up for a hosted install; the SQLite file is not part of the repository. The app does not require a seeded ledger for normal use.
 
-[GitHub](https://github.com/guvvadimanohar-ux)
+## Android and macOS editions
 
----
+- **Android:** the [Gradle project](android/) is a Kotlin WebView wrapper with **offline** and **online** flavors. Open `android/` in Android Studio using JDK 17 and Android SDK 34, then select the desired build variant. The offline flavor bundles web assets and keeps ledger data on the device; the online flavor connects to a Hisab server.
+- **macOS:** [the build script](scripts/build-macos.sh) uses Swift, Cocoa and WebKit to produce separate offline and online disk images under `dist/`. On Apple Silicon, with Xcode command-line tools and Python 3 installed, run `bash scripts/build-macos.sh`. These are locally signed builds, not a claim of store distribution or notarization. The online edition needs a running server.
 
-⭐ If you found this project interesting, consider giving the repository a star.
+## Source map
+
+| Path | Responsibility |
+| --- | --- |
+| [`backend/server.js`](backend/server.js) | HTTP entry point, static assets and API dispatch |
+| [`backend/api/`](backend/api/) | Auth, transactions, credit, customers, CSV, analytics, payments, voice and shop routes |
+| [`backend/services/`](backend/services/) | SQLite schema, bookkeeping and assistant logic |
+| [`backend/providers/`](backend/providers/) | Adapter implementations for payments, bank connections and speech |
+| [`frontend/`](frontend/) | HTML/CSS/JavaScript screens, browser assets and PWA files |
+| [`android/`](android/) · [`macos/`](macos/) | Native wrapper source and bundled-app setup |
+
+## Verify a local install
+
+```sh
+curl -fsS http://localhost:8099/api/health
+```
+
+The health route checks that the server responds; it does not establish that live providers, payment settlement or account linking are configured. The `test` scripts still listed in [`package.json`](package.json) refer to test files removed from this checkout, so `npm test` is not a working root verification command. Use the health check and the manual test-shop workflow above.
+
+Built by [Guvvadi Manohar](https://github.com/guvvadimanohar-ux). For bugs, please [open an issue](https://github.com/guvvadimanohar-ux/hisab/issues) with steps to reproduce, without sharing real account data or credentials.
